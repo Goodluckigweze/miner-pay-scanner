@@ -1,0 +1,2 @@
+bittensor==11.3.8
+substrate-interface==1.9.0

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miner Pay Scanner: what a Bittensor miner actually earns</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Miner Pay Scanner</h1>
+  <p class="tagline">Registering as a miner on a Bittensor subnet costs real
+  TAO, paid once and burned. This page shows, for every subnet, what the
+  miners there actually earned in the last completed round of payments,
+  read straight from the chain. Check a subnet here before you pay to
+  join it.</p>
+  <p id="snapshot" class="snapshot">Loading the snapshot data.</p>
+</header>
+<main>
+  <section id="summary" class="cards" aria-label="Headline counts"></section>
+
+  <nav class="views" aria-label="Views">
+    <button id="btn-all" class="view-btn active" type="button">All subnets</button>
+    <button id="btn-flags" class="view-btn" type="button">Red flags</button>
+  </nav>
+
+  <section id="view-all">
+    <div class="controls">
+      <label for="search">Find a subnet</label>
+      <input id="search" type="text" inputmode="numeric"
+             placeholder="Type a subnet number, for example 12">
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-key="netuid">Subnet</th>
+            <th data-key="verdict">Verdict</th>
+            <th data-key="burn_pct">Burn %</th>
+            <th data-key="median_miner_tao_day">Median miner pay per day (TAO)</th>
+            <th data-key="top_quartile_miner_tao_day">Top quartile pay per day (TAO)</th>
+            <th data-key="registration_burn_tao">Registration cost (TAO)</th>
+            <th data-key="break_even_days">Days to break even</th>
+            <th data-key="n_paid_miners">Miners paid / registered</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Median miner pay is the middle earner among miners the
+    validators actually scored last round. Select any row to see the full
+    numbers behind its verdict, including how many registered miners earned
+    nothing.</p>
+  </section>
+
+  <section id="view-flags" hidden>
+    <h2>Burn traps</h2>
+    <p>These subnets burn 99 percent or more of the miner incentive before
+    miners are paid. Whatever the payout table says this round, the setting
+    itself says the owner intends miners to get almost nothing.</p>
+    <div id="trap-list" class="flag-list"></div>
+    <h2>Zero pay subnets</h2>
+    <p>A different trap. On these subnets the middle miner slot, counting
+    every registered miner slot including idle ones, earned exactly 0 TAO
+    last round. Most people who paid to register here are earning
+    nothing.</p>
+    <div id="zero-list" class="flag-list"></div>
+  </section>
+
+  <section id="detail" hidden></section>
+
+  <section id="how">
+    <h2>How this is calculated</h2>
+    <p>Every figure on this page was read from the Bittensor blockchain at
+    one single block, block <span id="how-block">the one shown above</span>
+    of the finney network, so the whole table describes the same moment.
+    Values on chain move constantly, so treat this as a snapshot, not a
+    promise. Running the refresh command pulls a newer one.</p>
+    <h3>Observed pay is the headline</h3>
+    <p>Each subnet pays its miners once per tempo, a round of blocks. The
+    chain records exactly how much each miner slot was paid in the last
+    completed tempo. We read those amounts, convert them from the subnet
+    token (alpha) into TAO at the chain's own moving average price, and
+    scale them to a per day rate using the measured block time
+    (<span id="how-bpd">blocks per day as measured at the pull</span>).
+    This observed pay is the ground truth on this page: whatever the chain
+    did about burning is already inside it, so it is never adjusted for
+    burn a second time.</p>
+    <h3>Who counts as a miner</h3>
+    <p>A slot holding a validator permit is a validator. Every other slot
+    is a miner slot. A miner counts as scored when the validators gave it
+    an incentive score above zero in the last tempo. The headline median
+    is the middle earner among scored miners. The detail view also shows
+    the median over every registered miner slot, idle ones included,
+    because that is the outcome a typical new registration faces.</p>
+    <h3>Burn</h3>
+    <p>Each subnet owner sets a burn fraction: the share of the miner
+    incentive that is destroyed instead of paid out. The burn percentage
+    shown is that setting, read directly from the chain. A subnet at 99
+    percent or more is flagged as a burn trap. Burn is a setting, not a
+    payout record, and the two can disagree for a tempo or two after the
+    owner changes the setting. That is why this page shows burn and
+    observed pay side by side, and why the verdict follows observed pay
+    first.</p>
+    <h3>Registration cost and break even</h3>
+    <p>Registering a miner slot burns a one off amount of TAO, set by
+    demand on that subnet. Break even days is that cost divided by the
+    median scored miner pay per day. It assumes a new miner performs
+    exactly at the median of scored miners, every day. It says nothing
+    about the chance of getting scored at all, which is why the median
+    over all registered slots matters. Break even is rounded to a tenth
+    of a day, so 0.0 means under about an hour. Before the miner pool is
+    split, the subnet owner takes a cut of all emission
+    (<span id="how-cut">the cut read at the pull</span>), and the rest is
+    shared between miners and validators. Those model figures are shown
+    in the detail view next to the observed pay, so you can see where
+    the simple model and the chain disagree.</p>
+    <h3>The verdict</h3>
+    <p>Green means scored miners were paid, the median registered slot
+    earned something, and break even at the median scored pay is a year
+    or less. Amber means scored miners were paid but the median
+    registered slot earned nothing, or break even takes over a year. Red
+    means a burn trap, or no miner was scored last tempo, or the median
+    scored miner earned zero. The root network, subnet 0, is marked
+    separately: its slots are validators, not miners.</p>
+    <h3>What this page cannot see</h3>
+    <p>The cost of the computer, power and bandwidth needed to mine. The
+    price of alpha after the snapshot. And each slot's pruning score,
+    which the chain does not publish. On a full subnet, the lowest
+    scoring slot past its immunity period can be removed when a new
+    miner registers, so the detail view shows the lowest pay among
+    scored miners past their immunity period, read on full subnets only,
+    as a rough guide to that bar.</p>
+  </section>
+</main>
+<footer>
+  <p>Data source: read only storage queries against the public finney
+  endpoint. No wallet, no keys, nothing signed. Test values have no
+  bearing here; every figure is mainnet chain state at the snapshot
+  block.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
