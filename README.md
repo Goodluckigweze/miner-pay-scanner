@@ -1,5 +1,8 @@
 # Miner Pay Scanner
 
+Live demo: https://goodluckigweze.github.io/miner-pay-scanner/
+Repository: https://github.com/Goodluckigweze/miner-pay-scanner
+
 What a Bittensor miner actually earns, subnet by subnet, read from
 the chain before you pay to register.
 
