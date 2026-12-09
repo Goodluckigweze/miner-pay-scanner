@@ -16,7 +16,17 @@ header {
 
 header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
 header .tagline { max-width: 46rem; margin: 0 0 0.75rem; }
-header .snapshot { color: #bcd0ff; font-size: 0.9rem; margin: 0; }
+header .snapshot {
+  color: #dbe7ff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(188, 208, 255, 0.35);
+  border-radius: 999px;
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+}
 
 main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
 

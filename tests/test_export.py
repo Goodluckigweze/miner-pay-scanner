@@ -1,8 +1,11 @@
 """Tests for the CSV parsing and row conversion in minerpay.export.
 Run with: python -m unittest discover -s tests -v"""
+import csv
+import json
 import math
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(
@@ -85,6 +88,37 @@ class TestRowToSubnet(unittest.TestCase):
         self.assertIsNone(s["break_even_days"])
         self.assertFalse(s["break_even_never"])
         self.assertEqual(s["verdict"], "red")
+
+
+class TestBuildPayloadMeta(unittest.TestCase):
+    """The app freshness stamp is rendered from the payload meta,
+    so the meta must carry the snapshot block and pull time through
+    from pull_meta.json unchanged."""
+
+    def test_meta_carries_block_and_timestamp(self):
+        row = csv_row()
+        pull_meta = {
+            "block_number": 9686876,
+            "block_hash": "0xabc",
+            "pulled_at_utc": "2026-12-09T20:05:24+00:00",
+            "endpoint": "wss://example.invalid",
+            "blocks_per_day": 7200.0,
+            "owner_cut_fraction": 0.18,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = os.path.join(tmp, "table.csv")
+            meta_path = os.path.join(tmp, "pull_meta.json")
+            with open(csv_path, "w", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=list(row.keys()))
+                writer.writeheader()
+                writer.writerow(row)
+            with open(meta_path, "w") as fh:
+                json.dump(pull_meta, fh)
+            payload = export.build_payload(csv_path, meta_path)
+        self.assertEqual(payload["meta"]["block_number"], 9686876)
+        self.assertEqual(payload["meta"]["pulled_at_utc"],
+                         "2026-12-09T20:05:24+00:00")
+        self.assertEqual(payload["meta"]["counts"]["subnets_total"], 1)
 
 
 if __name__ == "__main__":

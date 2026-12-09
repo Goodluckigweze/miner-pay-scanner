@@ -79,12 +79,28 @@ function visibleSubnets() {
   return rows;
 }
 
+function fmtBlock(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function fmtStamp(iso) {
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul",
+    "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return fmtDate(iso);
+  var hh = String(d.getUTCHours());
+  var mm = String(d.getUTCMinutes());
+  if (hh.length < 2) hh = "0" + hh;
+  if (mm.length < 2) mm = "0" + mm;
+  return d.getUTCDate() + " " + months[d.getUTCMonth()] + " " +
+    d.getUTCFullYear() + ", " + hh + ":" + mm + " UTC";
+}
+
 function renderSnapshot() {
   var m = state.data.meta;
   document.getElementById("snapshot").textContent =
-    "Snapshot: block " + m.block_number + " of the finney network, read at " +
-    fmtDate(m.pulled_at_utc) + ". One block, one moment. Values move, " +
-    "so rerun the refresh before acting on old numbers.";
+    "Live chain data · snapshot block " + fmtBlock(m.block_number) +
+    " · " + fmtStamp(m.pulled_at_utc) + " · refreshes every 6 hours";
   document.getElementById("how-block").textContent = m.block_number;
   document.getElementById("how-bpd").textContent =
     Math.round(m.blocks_per_day) + " blocks per day, as measured at the pull";
