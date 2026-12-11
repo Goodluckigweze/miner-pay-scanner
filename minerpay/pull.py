@@ -99,15 +99,26 @@ def head_info(sub):
     state, so the gap is kept short)."""
     head = sub.get_block_number(None)
     block_hash = sub.get_block_hash(head)
-    gap = 300
     t_now = _value(sub.query("Timestamp", "Now", [], block_hash=block_hash))
-    old_hash = sub.get_block_hash(head - gap)
-    t_old = _value(sub.query("Timestamp", "Now", [], block_hash=old_hash))
+    # The public endpoint prunes older state and the pruning window
+    # moves, so walk the gap down until a readable old block answers.
+    # Nominal Bittensor block time is 12 seconds; that fallback only
+    # fires if even a 25 block gap is already discarded.
+    seconds_per_block = 12.0
+    for gap in (300, 100, 25):
+        try:
+            old_hash = sub.get_block_hash(head - gap)
+            t_old = _value(sub.query("Timestamp", "Now", [],
+                                     block_hash=old_hash))
+        except Exception:
+            continue
+        seconds_per_block = (t_now - t_old) / 1000.0 / gap
+        break
     return {
         "block_number": head,
         "block_hash": block_hash,
         "timestamp_ms": int(t_now),
-        "seconds_per_block": (t_now - t_old) / 1000.0 / gap,
+        "seconds_per_block": seconds_per_block,
     }
 
 
@@ -181,7 +192,19 @@ def pull_subnets(sub, block_hash, netuids, head_block, on_subnet=None):
     so callers can persist rows incrementally."""
     subnets = []
     for netuid in netuids:
-        s = pull_one(sub, block_hash, netuid)
+        # The public endpoint drops requests under load. Retry the
+        # same subnet on a fresh connection before giving up, so one
+        # timeout does not kill the whole refresh.
+        last_error = None
+        for attempt in range(4):
+            try:
+                s = pull_one(sub, block_hash, netuid)
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt == 3:
+                    raise
+                sub = connect()
         subnets.append(s)
         if on_subnet is not None:
             on_subnet(s)
