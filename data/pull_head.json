@@ -1,7 +1,7 @@
 {
-  "block_number": 9704287,
-  "block_hash": "0xb56e2ea34a6a4120553d339e4ee062f52021b1be08d91a6c6fc0a1a91293c355",
-  "timestamp_ms": 1797055704000,
+  "block_number": 9706087,
+  "block_hash": "0x843a208f9d87280bedaf415ae042a07770a6e23a5b0c42b616c606e0a56b0997",
+  "timestamp_ms": 1797077304000,
   "seconds_per_block": 12.0,
   "owner_cut_fraction": 0.179995422293431,
   "total_networks": 138,
