@@ -1,8 +1,8 @@
 {
-  "block_number": 9774472,
-  "block_hash": "0x3ba5e41b5a8dc0615fd83e957192dfeb17ccd7bb89a873df396754daf1874816",
-  "timestamp_ms": 1797898116000,
-  "seconds_per_block": 12.0,
+  "block_number": 9776271,
+  "block_hash": "0x3fa5514a7ffc486a1a3c813abf46bf7a360ced00c8036b87ce31c0ee4f51e658",
+  "timestamp_ms": 1797919704000,
+  "seconds_per_block": 11.999996666666666,
   "owner_cut_fraction": 0.179995422293431,
   "total_networks": 143,
   "subnet_limit": 160,
