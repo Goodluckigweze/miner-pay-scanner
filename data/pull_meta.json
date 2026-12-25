@@ -1,7 +1,7 @@
 {
-  "block_number": 9794272,
-  "block_hash": "0x61fa0d799e94ea1393986d02457354640046528a76fe44b76ca7905d9490d6b9",
-  "pulled_at_utc": "2026-12-24T18:08:36+00:00",
+  "block_number": 9796071,
+  "block_hash": "0x38ad33d359c72c2932bcb64764386843a6a693d91e1be7c4fb0ba0ce02427c7a",
+  "pulled_at_utc": "2026-12-25T00:08:24+00:00",
   "seconds_per_block_measured": 12.0,
   "blocks_per_day": 7200.0,
   "owner_cut_fraction": 0.179995422293431,
@@ -16,6 +16,7 @@
     24,
     37,
     42,
+    46,
     50,
     58,
     116,
