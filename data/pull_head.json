@@ -1,10 +1,10 @@
 {
-  "block_number": 9814073,
-  "block_hash": "0x196bafaac408d0164a0e34fda07c3f32737c912be95c7280696fdd484c32966d",
-  "timestamp_ms": 1798373328000,
+  "block_number": 9815872,
+  "block_hash": "0xcfe2d81e8b91be503c8ef021c6eb4d50797ef9c295b7daab4cafb47f298af304",
+  "timestamp_ms": 1798394916000,
   "seconds_per_block": 12.0,
   "owner_cut_fraction": 0.179995422293431,
-  "total_networks": 145,
+  "total_networks": 146,
   "subnet_limit": 160,
   "netuids": [
     0,
@@ -151,6 +151,7 @@
     141,
     142,
     143,
-    144
+    144,
+    145
   ]
 }
