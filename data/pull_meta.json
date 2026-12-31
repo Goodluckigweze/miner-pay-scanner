@@ -1,7 +1,7 @@
 {
-  "block_number": 9836339,
-  "block_hash": "0xa4fe18fee48eb1096a9453580214218d2b8fb1a09aa46ccd7f8404db27750386",
-  "pulled_at_utc": "2026-12-30T18:08:24+00:00",
+  "block_number": 9838139,
+  "block_hash": "0x2c31dafdfe0e6af183c5b86beb72e08d943285ab4ef17f48b12f0e1c00e3e9e1",
+  "pulled_at_utc": "2026-12-31T00:08:24+00:00",
   "seconds_per_block_measured": 12.0,
   "blocks_per_day": 7200.0,
   "owner_cut_fraction": 0.179995422293431,
@@ -11,13 +11,11 @@
   "burn_traps_all": 32,
   "burn_traps_excluding_root": 32,
   "model_check_subnets_observed_over_adjusted_by_gt_1pct": [
-    12,
     23,
     24,
     41,
     42,
     46,
-    50,
     58,
     116,
     135
